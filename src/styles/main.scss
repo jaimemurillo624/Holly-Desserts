@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --color-bg: #100600;
+  --color-gold: #f5b830;
+  --color-gold-light: #ffd56b;
+  --color-cream: #fff8f0;
+  --color-warm: #ffa040;
+  --transition-smooth: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(245, 184, 48, 0.3);
+  color: var(--color-cream);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080300; }
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 184, 48, 0.4);
+  border-radius: 3px;
+}
+
+.section-pad { padding: 6rem 0; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.fade-up-delay-1 { animation: fadeUp 0.8s 0.15s ease both; }
+.fade-up-delay-2 { animation: fadeUp 0.8s 0.30s ease both; }
+.fade-up-delay-3 { animation: fadeUp 0.8s 0.45s ease both; }
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.page-enter-from { opacity: 0; transform: translateY(16px); }
+.page-leave-to   { opacity: 0; transform: translateY(-16px); }
+
+.text-gold { color: var(--color-gold); }
+
+.text-gold-gradient {
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light), var(--color-warm));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245,184,48,0.4));
+  }
+  &::after {
+    background: linear-gradient(to left, transparent, rgba(245,184,48,0.4));
+  }
+  span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    white-space: nowrap;
+  }
+}
+
+.btn-aurora {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-gold);
+  color: #1a0a00;
+  border: none;
+  border-radius: 2rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  &:hover {
+    background: var(--color-gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(245,184,48,0.4);
+    color: #1a0a00;
+  }
+}
+
+.btn-aurora-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid rgba(245,184,48,0.5);
+  border-radius: 2rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  &:hover {
+    background: rgba(245,184,48,0.1);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  .pre-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--color-cream);
+    margin-bottom: 1rem;
+  }
+  p {
+    color: rgba(255,240,210,0.55);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
